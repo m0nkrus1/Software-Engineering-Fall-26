@@ -1,0 +1,2 @@
+v1 alert dialogs fired: 1 | result: OK Seats confirmed. Thanks, . Confirmation: E1-001. Seats left: 4.
+v2 alert dialogs fired: 0 | result: INVALID_NAME Enter a valid full name.

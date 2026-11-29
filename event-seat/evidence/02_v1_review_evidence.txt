@@ -1,0 +1,47 @@
+=== SAST: source inspection (grep) ===
+$ grep -nE 'innerHTML' src/*.js index.html
+src/ui.js:44:      out.innerHTML = formatResult(result);
+(grep exit=0, 1 = no match)
+$ grep -nE 'outerHTML|document.write' src/*.js index.html
+(grep exit=1, 1 = no match)
+$ grep -nE 'eval\(|new Function|setTimeout\("|setInterval\("' src/*.js index.html
+(grep exit=1, 1 = no match)
+$ grep -nE 'console\.log' src/*.js index.html
+src/core.js:36:      console.log('registered', v.fullName, v.email, v.eventId, v.seats);
+(grep exit=0, 1 = no match)
+$ grep -nE 'localStorage|sessionStorage|document.cookie' src/*.js index.html
+(grep exit=1, 1 = no match)
+$ grep -nE 'password|secret|token|apikey|api_key' src/*.js index.html
+(grep exit=1, 1 = no match)
+$ grep -nE 'fetch\(|XMLHttpRequest|WebSocket' src/*.js index.html
+(grep exit=1, 1 = no match)
+$ grep -c "Content-Security-Policy" index.html
+0
+
+=== Behavior probes on v1 ===
+P1 seats "2abc" -> OK (OK means accepted)
+P2 name "A" (1 char) -> OK
+P3 name 200 chars -> OK
+P4 email "@" -> OK
+P5 eventId "__proto__" -> UNKNOWN_EVENT
+P6 eventId "constructor" -> UNKNOWN_EVENT
+P7 codes after one rejected request: E1-001, E1-002 (no gaps if 001, 002)
+P8 fill exactly (4+1) then 1 more -> OK OK remaining=0, next FULL
+
+=== SCA: dependency review ===
+$ npm ls --all --omit=dev
+event-seat-request@1.0.0 /home/claude/event-seat
+`-- (empty)
+
+$ npm ls --depth=0
+event-seat-request@1.0.0 /home/claude/event-seat
+`-- jsdom@26.1.0
+
+$ npm audit
+found 0 vulnerabilities
+audit_exit=0
+$ grep -n "<script src" index.html
+32:  <script src="src/events.js"></script>
+33:  <script src="src/validation.js"></script>
+34:  <script src="src/core.js"></script>
+35:  <script src="src/ui.js"></script>

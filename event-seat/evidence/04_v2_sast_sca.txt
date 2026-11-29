@@ -1,0 +1,4 @@
+$ npm audit
+found 0 vulnerabilities
+$ grep -nE "innerHTML|console.log" src/*.js
+(grep exit=1, 1 = no match)

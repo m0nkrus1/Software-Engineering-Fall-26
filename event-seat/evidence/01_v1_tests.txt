@@ -1,0 +1,26 @@
+$ npm test
+
+> event-seat-request@1.0.0 test
+> node tests/run_cases.js
+
+PASS T01 Normal request, 2 seats
+PASS T02 Boundary: minimum 1 seat
+PASS T03 Boundary: maximum 4 seats
+PASS T04 Invalid: 5 seats (above maximum)
+PASS T05 Invalid: 0 seats
+FAIL T06 Invalid: email without domain | expected {"code":"INVALID_EMAIL","remaining":5} got code=OK remaining=4 confirmation=E1-001
+FAIL T07 Invalid: name is only spaces | expected {"code":"INVALID_NAME","remaining":5} got code=OK remaining=4 confirmation=E1-001
+FAIL T08 Invalid: HTML in name | expected {"code":"INVALID_NAME","remaining":5} got code=OK remaining=4 confirmation=E1-001
+PASS T09 Repeated operation: same email and event twice
+FAIL T10 Repeated operation: same email with different case and spaces | expected {"code":"DUPLICATE","remaining":2} got code=OK remaining=1 confirmation=E2-002
+PASS T11 Capacity: request larger than remaining seats is refused whole
+COMMON SUITE: 7 passed, 4 failed (11 cases)
+exit=1
+
+$ npm run dast
+registered <img src=x onerror=alert(1)> xss@example.com E1 1
+registered Aigerim Sadykova <b>x</b>@example.com E1 1
+FAIL XSS-1 payload in name creates no HTML element in output (elements injected: 1)
+PASS XSS-2 HTML in email creates no HTML element in output (output: OK Seats confirmed. Thanks, Aigerim Sadykova. Confirmation: E1-002. Seats left: 3.)
+DAST-LITE: 1 passed, 1 failed
+exit=0

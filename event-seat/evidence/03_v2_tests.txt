@@ -1,0 +1,28 @@
+$ npm run check (v2, after fixing test X06 length: 52 chars gave a 59-char email, below the 60 limit)
+PASS T01 Normal request, 2 seats
+PASS T02 Boundary: minimum 1 seat
+PASS T03 Boundary: maximum 4 seats
+PASS T04 Invalid: 5 seats (above maximum)
+PASS T05 Invalid: 0 seats
+PASS T06 Invalid: email without domain
+PASS T07 Invalid: name is only spaces
+PASS T08 Invalid: HTML in name
+PASS T09 Repeated operation: same email and event twice
+PASS T10 Repeated operation: same email with different case and spaces
+PASS T11 Capacity: request larger than remaining seats is refused whole
+COMMON SUITE: 11 passed, 0 failed (11 cases)
+PASS X01 seats "2abc" rejected
+PASS X02 seats "2.5" rejected
+PASS X03 name of 1 character rejected
+PASS X04 name of 2 characters accepted (boundary)
+PASS X05 name of 40 characters accepted, 41 rejected (boundary)
+PASS X06 email longer than 60 characters rejected
+PASS X07 email with HTML characters rejected
+PASS X08 unknown event and prototype keys rejected
+PASS X09 confirmation numbers have no gaps after a rejected request
+PASS X10 exact fill then one more is FULL
+PASS X11 accented and apostrophe names accepted
+EXTRA SUITE: 11 passed, 0 failed (11 tests)
+PASS XSS-1 payload in name creates no HTML element in output (elements injected: 0)
+PASS XSS-2 HTML in email creates no HTML element in output (output: INVALID_EMAIL Enter a valid email address.)
+DAST-LITE: 2 passed, 0 failed

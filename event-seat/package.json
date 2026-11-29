@@ -1,0 +1,14 @@
+{
+  "name": "event-seat-request",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student event seat request feature (code-based implementation)",
+  "scripts": {
+    "test": "node tests/run_cases.js && node tests/extra_cases.js",
+    "dast": "node tests/dast_xss.js",
+    "check": "node tests/run_cases.js && node tests/extra_cases.js && node tests/dast_xss.js"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
