@@ -41,3 +41,20 @@ test("AC5 bookings unchanged after check", () => {
 test("AC6 invalid input gives non-empty message", () => {
   assert.ok(run("R-101", "not-a-date", 30).message.length > 0);
 });
+test("Issue #2 regression: 121 minutes gives specific message", () => {
+  const res = run("R-103", "2030-01-15T09:00:00Z", 121);
+  assert.strictEqual(res.valid, false);
+  assert.strictEqual(res.available, false);
+  assert.strictEqual(res.message, "Duration must be 120 minutes or less. You entered 121 minutes.");
+});
+test("Issue #2 regression: 0 minutes gives whole-number range message", () => {
+  const res = run("R-103", "2030-01-15T09:00:00Z", 0);
+  assert.strictEqual(res.valid, false);
+  assert.strictEqual(res.available, false);
+  assert.strictEqual(res.message, "Duration must be a whole number of minutes between 1 and 120.");
+});
+test("Issue #2 regression: booking data file unchanged after 121 request", () => {
+  const before = fs.readFileSync(file, "utf8");
+  run("R-103", "2030-01-15T09:00:00Z", 121);
+  assert.strictEqual(fs.readFileSync(file, "utf8"), before);
+});
