@@ -1,0 +1,7 @@
+{
+  "blockedRooms": ["R-301"],
+  "bookings": [
+    { "room": "R-101", "start": "2030-01-15T10:00:00Z", "durationMin": 60 },
+    { "room": "R-102", "start": "2030-01-15T12:00:00Z", "durationMin": 90 }
+  ]
+}
