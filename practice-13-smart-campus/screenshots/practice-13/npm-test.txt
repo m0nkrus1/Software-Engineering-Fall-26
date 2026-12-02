@@ -1,0 +1,29 @@
+$ git branch --show-current && git rev-parse --short HEAD
+fix/duration-feedback
+a4ea2a0
+$ npm test
+
+> smart-campus-room-checker@1.0.0 test
+> node --test
+
+✔ AC1 past start rejected (0.555417ms)
+✔ AC2 duration 0 rejected (0.066583ms)
+✔ AC2 duration 120 accepted (0.306167ms)
+✔ AC2 duration 121 rejected (0.091667ms)
+✔ AC3 overlap unavailable (0.072583ms)
+✔ AC3 adjacent before is available (0.049958ms)
+✔ AC3 adjacent after is available (0.057333ms)
+✔ AC4 blocked room unavailable (0.0555ms)
+✔ AC5 bookings unchanged after check (0.088125ms)
+✔ AC6 invalid input gives non-empty message (0.290958ms)
+✔ Issue #2 regression: 121 minutes gives specific message (0.061916ms)
+✔ Issue #2 regression: 0 minutes gives whole-number range message (0.044333ms)
+✔ Issue #2 regression: booking data file unchanged after 121 request (0.062708ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.698

@@ -1,0 +1,9 @@
+$ # BEFORE: main (68e2829) — checkAvailability(data, 'R-103', '2030-01-15T09:00Z', d)
+121 => valid=false, available=false | Invalid duration.
+  0 => valid=false, available=false | Invalid duration.
+120 => valid=true, available=true | Room is available.
+
+$ # AFTER: fix/duration-feedback (a4ea2a0) — checkAvailability(data, 'R-103', '2030-01-15T09:00Z', d)
+121 => valid=false, available=false | Duration must be 120 minutes or less. You entered 121 minutes.
+  0 => valid=false, available=false | Duration must be a whole number of minutes between 1 and 120.
+120 => valid=true, available=true | Room is available.
