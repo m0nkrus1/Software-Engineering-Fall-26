@@ -2,8 +2,11 @@ function validate(startIso, durationMin, now) {
   const start = new Date(startIso);
   if (isNaN(start.getTime())) return "Invalid start time.";
   if (start.getTime() <= now.getTime()) return "Start time must be in the future.";
-  if (!Number.isInteger(durationMin) || durationMin <= 0 || durationMin > 120) {
-    return "Invalid duration.";
+  if (!Number.isInteger(durationMin) || durationMin <= 0) {
+    return "Duration must be a whole number of minutes between 1 and 120.";
+  }
+  if (durationMin > 120) {
+    return "Duration must be 120 minutes or less. You entered " + durationMin + " minutes.";
   }
   return null;
 }
