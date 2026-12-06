@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rauan Aldaniyazov</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main" data-i="skip"></a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">Rauan Aldaniyazov</a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about" data-i="nav_about"></a></li>
+        <li><a href="#education" data-i="nav_edu"></a></li>
+        <li><a href="#subjects" data-i="nav_subj"></a></li>
+        <li><a href="#projects" data-i="nav_proj"></a></li>
+        <li><a href="#achievements" data-i="nav_ach"></a></li>
+        <li><a href="#plans" data-i="nav_plans"></a></li>
+        <li><a href="#contact" data-i="nav_contact"></a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru">РУС</button>
+        <button type="button" data-lang="en" lang="en">ENG</button>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-card">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <p class="eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>KBTU · Information Systems</span>
+      </p>
+      <h1 id="hero-title" data-i="h1"></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects" data-i="nav_proj"></a>
+        <a class="btn btn-secondary" href="#contact" data-i="nav_contact"></a>
+      </div>
+    </div>
+
+    <ul id="verdicts" class="highlights-grid" aria-label="Highlights"></ul>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-head">
+      <span class="section-index" aria-hidden="true">01</span>
+      <h2 data-i="nav_about"></h2>
+    </div>
+    <div class="surface-card prose-card">
+      <p data-i="about"></p>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="section-head">
+      <span class="section-index" aria-hidden="true">02</span>
+      <h2 data-i="nav_edu"></h2>
+    </div>
+    <dl id="edu" class="edu-grid"></dl>
+  </section>
+
+  <section id="subjects" class="section">
+    <div class="section-head">
+      <span class="section-index" aria-hidden="true">03</span>
+      <h2 data-i="nav_subj"></h2>
+    </div>
+    <dl id="subj" class="cards-grid"></dl>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-head">
+      <span class="section-index" aria-hidden="true">04</span>
+      <h2 data-i="nav_proj"></h2>
+    </div>
+    <ul id="proj" class="showcase-list"></ul>
+  </section>
+
+  <section id="achievements" class="section">
+    <div class="section-head">
+      <span class="section-index" aria-hidden="true">05</span>
+      <h2 data-i="nav_ach"></h2>
+    </div>
+    <ul id="ach" class="cards-grid cards-grid--3"></ul>
+
+    <h3 class="sub-heading" data-i="extra_h"></h3>
+    <ul id="extra" class="cards-grid cards-grid--extra"></ul>
+  </section>
+
+  <section id="plans" class="section">
+    <div class="section-head">
+      <span class="section-index" aria-hidden="true">06</span>
+      <h2 data-i="nav_plans"></h2>
+    </div>
+    <div class="surface-card prose-card prose-card--accent">
+      <p data-i="plans"></p>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="contact-island">
+      <div class="contact-info">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">07</span>
+          <h2 data-i="nav_contact"></h2>
+        </div>
+        <p class="contact-lead" data-i="contact_p"></p>
+        <ul id="links" class="contact-links"></ul>
+        <p class="privacy" data-i="privacy"></p>
+      </div>
+
+      <form id="form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="n" data-i="f_name"></label>
+          <input id="n" name="name" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="m" data-i="f_msg"></label>
+          <textarea id="m" name="msg" rows="4" required maxlength="1000"></textarea>
+        </div>
+        <p id="err" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary" data-i="f_send"></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <small>Rauan Aldaniyazov · KBTU Information Systems · 2026</small>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
